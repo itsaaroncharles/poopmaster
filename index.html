@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PoopMaster</title>
+<meta name="description" content="See when your friends are on the throne. Get paid in coins every time you are.">
+<meta name="theme-color" content="#FFD34E">
+<meta property="og:title" content="PoopMaster: Poop with Friends">
+<meta property="og:description" content="Dress up a poop. Throw loo rolls at it. Then get the app.">
+<meta property="og:image" content="https://itsaaroncharles.github.io/poopmaster/art/icon.png">
+<link rel="icon" href="art/favicon.png">
+<link rel="preload" as="image" href="art/s-hills.webp">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#8FD069}
+.stage{position:relative;min-height:100svh;display:grid;grid-template:auto auto minmax(230px,1fr) auto auto/minmax(0,1fr);background:var(--sky,#FFD34E) var(--pic) 50% 100%/cover;--pic:url(art/s-hills.webp);padding:0 max(16px,4vw) 16px;overflow:hidden;transition:background-color .3s}
+.stage.dark .say,.stage.dark .top{color:#fff}
+.say{text-align:center;padding-top:clamp(4px,2vh,24px)}
+.say h1{font-size:clamp(38px,6.2vw,76px)}
+.say p{margin:.5em auto 0;max-width:25em;font-size:clamp(17px,1.6vw,21px);line-height:1.4}
+.spot{position:relative;display:grid;place-items:end center;min-height:0}
+#poop{position:relative;width:min(300px,62vw,38svh);aspect-ratio:900/874;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;margin:70px 0 14px;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+#poop:focus-visible{outline:4px solid var(--ink);outline-offset:14px;border-radius:40px}
+#bod,#bod>*{position:absolute}
+#bod{inset:0;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+#bod.push{animation-duration:1.1s}
+@keyframes breathe{50%{transform:scale(1.016,.984)}}
+#bod.push{--a:1}
+#bod>img{width:100%;height:100%;inset:0;pointer-events:none}
+#face{inset:0;width:100%;height:100%;transform:scale(1.12);transform-origin:50% 40%;overflow:visible}
+#lids{transform-origin:450px 330px;animation:blink 4.2s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#look{transition:transform .12s ease-out}
+#face g[data-m]{display:none}
+#throne{position:absolute;bottom:10px;left:50%;height:88%;transform:translate(-50%,30%);opacity:0;transition:.3s;pointer-events:none}
+.on #throne{opacity:1;transform:translate(-50%,0)}
+.on #poop{transform:translateY(-26%) scale(.8)}
+#clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;white-space:nowrap;font:700 24px/1 Fredoka;font-variant-numeric:tabular-nums;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:8px 18px 8px 10px;z-index:2}
+#clock img{width:30px}.on #clock{display:flex}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:440px;margin:0 auto 14px;position:relative;z-index:2}
+.tray{background:var(--cream);border:2.5px solid var(--ink);border-radius:26px;width:100%;max-width:760px;margin:0 auto;padding:12px;z-index:2}
+.tabs,.items{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.items::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:none;font:600 16px Fredoka;color:var(--soft);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.items{margin-top:10px;padding:2px}
+.items button{flex:0 0 78px;height:74px;border:2.5px solid #EFDFC4;border-radius:18px;background:#fff;padding:7px;cursor:pointer}
+.items button[aria-pressed=true]{background:#FFD34E;border-color:var(--ink)}
+.items img{width:100%;height:100%;object-fit:contain;display:block}
+.items .place{padding:0;overflow:hidden}.items .place img{object-fit:cover;object-position:50% 100%}
+@media(min-width:900px){
+ .stage{grid-template:auto minmax(20px,1fr) auto auto minmax(20px,1fr)/repeat(2,minmax(0,1fr));column-gap:8vw;background:var(--sky,#FFD34E);padding-bottom:28px}
+ .stage::before{content:'';position:absolute;inset:0 0 0 50%;background:var(--pic) 50% 100%/cover;border-left:3px solid var(--ink)}
+ .top{grid-column:1/-1}.say{text-align:left;grid-area:3/1;padding:0 0 32px}.say p{margin-inline:0}
+ .tray{grid-area:4/1;margin:0;max-width:none}.tabs button{padding:0 8px}
+ .spot{grid-area:2/2/5/3}#poop{width:min(420px,34vw,46svh)}.acts{grid-area:5/2;align-self:end;margin-bottom:0}
+}
+.bit{position:fixed;left:0;top:0;width:min(42vw,250px);z-index:20;pointer-events:none}
+#score{position:fixed;top:max(74px,10vh);left:50%;z-index:21;transform:translateX(-50%) rotate(-4deg);display:none;flex-direction:column;align-items:center;pointer-events:none}
+#score b{font:700 72px/1 Fredoka;color:#fff;background:#FF5B45;border:3px solid var(--ink);border-radius:30px;padding:8px 24px;font-variant-numeric:tabular-nums}
+#score span{font:600 18px Fredoka;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:8px 18px;margin-top:-8px;white-space:nowrap}
+.puff{position:absolute;width:34%;pointer-events:none}
+
+.band{padding:clamp(48px,8vw,104px) max(16px,6vw)}
+.two{display:grid;gap:36px;max-width:1120px;margin:auto;align-items:center}
+@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}.flip>:first-child{order:2}}
+.band h2{font-size:clamp(32px,4.4vw,52px)}.band p{font-size:18px;max-width:30em;margin:.7em 0 0}
+.friends{background:#2F86F6;color:#fff}
+.crew{display:grid;gap:12px}
+.crew button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:84px;padding:10px 16px 10px 12px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;cursor:pointer;font:600 15px/1.35 Nunito}
+.crew b{display:block;font:600 19px/1.2 Fredoka}
+.crew .mini{position:relative;flex:0 0 58px;aspect-ratio:900/874}.crew .mini img{position:absolute}
+.crew .txt{flex:1}.crew .go{width:44px;flex:none;transition:transform .12s}.crew button:active .go{transform:scale(.85)}
+.home{background:#BDEBFF;transition:background-color .35s}.home.dark{color:#fff}
+.plot{display:grid;justify-items:center;gap:14px}
+.plot img{height:min(320px,64vw);object-fit:contain}
+.plot b{font:700 26px/1.1 Fredoka}.plot div{text-align:center}.plot .btn{width:min(300px,100%)}
+.safe{background:#2CC5A8}.safe ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.safe li{background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:16px 20px;font:600 17px/1.4 Nunito}.safe li b{font:600 20px/1.2 Fredoka;display:block}
+.end{background:#FFD34E;text-align:center}.end .btn{margin:26px auto 0;width:min(340px,100%)}.end p{margin-inline:auto}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" id="stage">
+  <header class="top"><a class="brand" href="./"><img src="art/favicon.png" alt="">PoopMaster</a>
+    <button class="round" id="mute" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path id="wave" d="M15.5 9q2.4 3 0 6M18.3 6.5q4.6 5.5 0 11"/></svg></button></header>
+  <div class="say"><h1>Poop with friends.</h1><p>See when your friends are on the throne. Get paid in coins every time you are.</p><a class="btn red wide" data-store><span></span></a></div>
+  <div class="spot" id="spot">
+    <img id="throne" src="art/classic.webp" alt="">
+    <div id="clock"><img src="art/i-stopwatch.webp" alt=""><span id="time">0:00</span></div>
+    <button id="poop" aria-label="Poke the poop"><span id="bod"><img src="art/body.webp" alt="">
+      <svg id="face" viewBox="0 0 900 874" fill="none" stroke="#2D0F08" stroke-linecap="round" stroke-linejoin="round">
+        <g id="cheeks" fill="#FF7A5C" stroke="none" opacity=".55"><ellipse cx="290" cy="385" rx="30" ry="17"/><ellipse cx="610" cy="385" rx="30" ry="17"/></g>
+        <g data-m="happy"><g id="lids"><g fill="#2D0F08" stroke="none"><ellipse cx="364" cy="330" rx="31" ry="39"/><ellipse cx="536" cy="330" rx="31" ry="39"/></g><g id="look" fill="#fff" stroke="none"><circle cx="375" cy="314" r="12.5"/><circle cx="547" cy="314" r="12.5"/><circle cx="354" cy="347" r="6" opacity=".8"/><circle cx="526" cy="347" r="6" opacity=".8"/></g></g><path class="mouth" d="M412 372h76q-4 44-38 44t-38-44z" fill="#7A1420" stroke-width="9"/></g>
+        <g data-m="joy"><path d="M330 345q34-52 68 0M502 345q34-52 68 0" stroke-width="16"/><g class="mouth"><path d="M400 362h100q-4 62-50 62t-50-62z" fill="#7A1420" stroke-width="9"/><path d="M422 404q28-20 56 0q-10 16-28 16t-28-16z" fill="#FF7A8A" stroke="none"/></g></g>
+        <g data-m="push"><ellipse cx="450" cy="375" rx="190" ry="48" fill="#FF4B2E" stroke="none" opacity=".28"/><path d="M335 305l53 27l-53 26M565 305l-53 27l53 26" stroke-width="15"/><path class="mouth" d="M412 398q10-13 20 0t20 0t20 0t20 0" stroke-width="12"/></g>
+      </svg><span id="wear"></span></span></button>
+  </div>
+  <div class="acts"><button class="btn mint" id="go"><span>I'm pooping</span></button><button class="btn white" id="throw"><span><img src="art/i-roll.webp" alt="">Throw</span></button></div>
+  <div class="tray"><div class="tabs" id="tabs" role="group" aria-label="Wardrobe"></div><div class="items" id="items"></div></div>
+</section>
+
+<section class="band friends"><div class="two">
+  <div><h2>Know the moment they sit down</h2><p>Your friends sit on a map. When one of them goes, you get an alert, and you have a few minutes to throw things at them.</p><p>Not pooping? Send love, or a nudge.</p></div>
+  <div class="crew" id="crew"></div>
+</div></section>
+
+<section class="band home" id="home"><div class="two flip">
+  <div><h2>Every plop pays rent</h2><p>Coins buy hats, outfits and better places to go. A nicer house pays you more each time. Start in an outhouse, retire in orbit.</p></div>
+  <div class="plot"><img id="house" src="art/h1.webp" alt=""><div aria-live="polite"><b id="hname"></b><br><span id="hline"></span></div><button class="btn yellow" id="up"><span></span></button></div>
+</div></section>
+
+<section class="band safe"><div class="two">
+  <div><h2>Some things stay private</h2><p>It is still the loo. You pick who is in your circle, and you can vanish whenever you like.</p><p><a href="privacy/">Read the privacy policy</a></p></div>
+  <ul><li><b>Friends and circles only</b>Nobody else can see when you go or where you are.</li><li><b>Roughly there</b>Friends see your spot to about 100 metres, never the exact cubicle.</li><li><b>Ghost mode</b>One switch hides your place and your trips.</li></ul>
+</div></section>
+
+<section class="band end"><h2>Your throne is waiting</h2><a class="btn red" data-store><span></span></a></section>
+</main>
+<footer><span>© 2027 MentalJourney Pte Ltd</span><nav><a href="privacy/">Privacy</a><a href="support/">Support</a></nav></footer>
+<div id="score" aria-live="polite"><b></b><span></span></div>
+<script>
+{
+// Put the App Store link here on launch day. Empty means "coming soon".
+const STORE='';
+const $=(id)=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,art=(n)=>`art/${n}.webp`;
+document.querySelectorAll('[data-store]').forEach((a)=>{a.firstChild.textContent=STORE?'Download on the App Store':'Coming soon to iPhone';if(STORE)a.href=STORE;else a.classList.add('soon')});
+
+// id: [name, centre x, centre y, width, height] on the 900 x 874 body, the same numbers as the app.
+const T=[450,590,900,420];
+const SETS={
+ Hats:{slot:'hat',of:{daisy:['Daisy chain',450,168,440,208],beanie:['Bobble beanie',450,85,440,410],party:['Party popper',450,50,370,459],chef:['Head chef',452,52,560,468],cowboy:['Yeehaw',450,90,600,379],propeller:['Propeller cap',450,90,450,353],pirate:['Poop deck captain',450,125,560,322],tophat:['Sir Plops',450,70,470,391],tproll:['On a roll',482,68,530,429],plunger:['Plunger head',450,30,430,488],wizard:['Stool sorcerer',450,45,540,474],crown:['Number one (two)',450,92,450,395]}},
+ Outfits:{slot:'top',flat:1,of:{sailor:['Seaside stripes',...T],hoodie:['Sunny hoodie',...T],jersey:['Number 2 jersey',...T],hawaiian:['Leave me on leave',...T],robe:['Spa day robe',...T],tux:['Black tie',...T],hero:['Captain Flush',...T],astronaut:['Uranus explorer',...T]}},
+ Eyewear:{slot:'eyes',of:{sunglasses:['Too cool',450,315,400,154],hearts:['Love is blind',450,312,380,179],goggles:['Splash guard',450,305,390,210],stars:['Superstar',450,308,400,210]}},
+ Stuff:{slot:'hand',of:{newspaper:['Morning paper',885,510,150,289],mug:['The trigger',900,500,210,257],phone:['Doomscroller',885,510,160,249],duck:['Quackers',895,490,220,207],balloon:['Lighter now',895,380,230,382],plungerstick:['Trusty plunger',890,470,210,297],wand:['Magic movement',892,440,160,290],trophy:['Personal best',895,490,230,213]}},
+ Places:{of:{hills:['Hills','#FFD34E'],town:['Rooftops','#1656B8',1],jungle:['Jungle','#007A68',1],party:['Party','#FFD34E'],stadium:['Stadium','#FF8636'],stage:['Stage','#FF5445'],cinema:['Cinema','#8544D8',1]}},
+};
+const ALL=Object.assign({},...Object.values(SETS).filter((s)=>s.slot).map((s)=>s.of));
+const layers=(on)=>['top','eyes','hat','hand'].filter((s)=>on[s]).map((s)=>{const[,x,y,w,h]=ALL[on[s]];return`<img src="${art(on[s])}" alt="" style="position:absolute;left:${(x-w/2)/9}%;top:${(y-h/2)/8.74}%;width:${w/9}%;height:${h/8.74}%">`}).join('');
+
+let muted=false;const cache={};
+const play=(n,v=.5)=>{if(muted)return;const a=(cache[n]??=new Audio(`sound/${n}.mp3`)).cloneNode();a.volume=v;a.play().catch(()=>{})};
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);$('mute').setAttribute('aria-label',muted?'Sound is off':'Sound is on');$('wave').setAttribute('d',muted?'M16 9.5l5 5M21 9.5l-5 5':'M15.5 9q2.4 3 0 6M18.3 6.5q4.6 5.5 0 11')};
+
+// ---- the poop
+const wear={hat:'propeller'};let place='hills',tab='Hats',mood='',back;
+const face=(m)=>{mood=m;document.querySelectorAll('[data-m]').forEach((g)=>g.style.display=g.dataset.m===m?'inline':'none');$('cheeks').style.display=m==='push'?'none':'';$('bod').classList.toggle('push',m==='push')};
+const move=(el,frames,o)=>calm?null:el.animate(frames,o);
+const cheer=(ms=1300)=>{clearTimeout(back);face('joy');back=setTimeout(()=>face(started?'push':'happy'),ms)};
+const squish=()=>move($('poop'),[{scale:'1 1'},{scale:'1.05 .94'},{scale:'.99 1.02'},{scale:'1 1'}],{duration:300,easing:'ease-out'});
+const dress=()=>{$('wear').innerHTML=layers(wear);document.querySelectorAll('.mouth').forEach((m)=>m.setAttribute('transform',`translate(0 ${wear.eyes?24:0})`))};
+$('wear').style.inset='0';
+const trays=()=>{
+ $('tabs').innerHTML=Object.keys(SETS).map((k)=>`<button aria-pressed="${k===tab}">${k}</button>`).join('');
+ const s=SETS[tab];
+ $('items').innerHTML=Object.entries(s.of).map(([id,[n]])=>`<button data-id="${id}" class="${s.slot?'':'place'}" aria-label="${n}" title="${n}" aria-pressed="${s.slot?wear[s.slot]===id:place===id}"><img src="${art(s.flat?id+'-flat':s.slot?id:'s-'+id)}" alt=""></button>`).join('');
+};
+$('tabs').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;tab=b.textContent;trays();$('items').scrollLeft=0;play('pop',.3)};
+$('items').onclick=(e)=>{
+ const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,s=SETS[tab];
+ if(s.slot){wear[s.slot]=wear[s.slot]===id?null:id;dress();squish();if(wear[s.slot])cheer(900)}
+ else{place=id;const[,c,dark]=s.of[id];$('stage').style.setProperty('--sky',c);$('stage').style.setProperty('--pic',`url(${art('s-'+id)})`);$('stage').classList.toggle('dark',!!dark)}
+ play('equip');$('items').querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed',s.slot?wear[s.slot]===x.dataset.id:place===x.dataset.id));
+};
+addEventListener('pointermove',(e)=>{const r=$('poop').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.38,d=Math.hypot(x,y)||1,k=Math.min(1,d/160)*13;$('look').style.transform=`translate(${x/d*k-6}px,${y/d*k+6}px)`},{passive:true});
+$('poop').onclick=()=>{
+ play('toot',.45);cheer();
+ move($('poop'),[{translate:'0 0',scale:'1 1'},{translate:'0 0',scale:'1.06 .92',offset:.2},{translate:'0 -13%',scale:'.97 1.04',offset:.55},{translate:'0 0',scale:'1.03 .97',offset:.9},{translate:'0 0',scale:'1 1'}],{duration:480,easing:'ease-out'});
+ if(calm)return;
+ const p=new Image();p.src=art('i-toot');p.className='puff';p.alt='';const left=Math.random()<.5;p.style.cssText=`left:${left?6:62}%;bottom:16%`;$('spot').append(p);
+ p.animate([{transform:'scale(.2)',opacity:0},{transform:`translate(${left?-20:20}%,-30%) scale(1)`,opacity:1,offset:.3},{transform:`translate(${left?-50:50}%,-120%) scale(1.15)`,opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=()=>p.remove();
+};
+
+// ---- a visit
+let started=0,tick;
+const label=(b,t)=>{b.querySelector('span').textContent=t};
+$('go').onclick=()=>{
+ if(!started){
+  started=Date.now();clearTimeout(back);face('push');play('plop',.6);$('spot').classList.add('on');label($('go'),'All done');
+  const show=()=>{const s=Math.floor((Date.now()-started)/1000);$('time').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};show();tick=setInterval(show,250);return;
+ }
+ started=0;clearInterval(tick);$('spot').classList.remove('on');label($('go'),"I'm pooping");play('flush',.5);setTimeout(()=>play('coins',.5),700);cheer(2200);rain();shout('+40','coins, just for that',2200);
+};
+const rain=()=>{if(calm)return;for(let i=0;i<26;i++){const c=new Image();c.src=art('coin');c.alt='';c.className='bit';c.style.width='52px';document.body.append(c);const x=Math.random()*innerWidth;c.animate([{transform:`translate(${x}px,-70px) rotate(0)`},{transform:`translate(${x+(Math.random()-.5)*120}px,${innerHeight+70}px) rotate(${(Math.random()-.5)*700}deg)`}],{duration:1100+Math.random()*900,delay:500+Math.random()*500,easing:'ease-in',fill:'backwards'}).onfinish=()=>c.remove()}};
+let hide;const shout=(big,small,ms)=>{const s=$('score');s.style.display='flex';s.children[0].textContent=big;s.children[1].textContent=small;clearTimeout(hide);hide=setTimeout(()=>s.style.display='none',ms)};
+
+// ---- throwing: every 28 cover the screen once, then a new layer starts
+let n=0,bits=[],rest,cells=[],who='it';
+const toss=(x,y,name,img='i-roll')=>{
+ if(who!==name&&n)drop();who=name;
+ if(!cells.length)cells=[...Array(28).keys()].sort(()=>Math.random()-.5);
+ const c=cells.pop(),b=new Image();n++;b.src=art(img);b.alt='';b.className='bit';document.body.append(b);
+ const w=b.offsetWidth||Math.min(innerWidth*.42,250),tx=((c%4)+.5+(Math.random()-.5)*.5)/4*innerWidth-w/2,ty=(Math.floor(c/4)+.5+(Math.random()-.5)*.5)/7*innerHeight-w/2,r=(Math.random()-.5)*80,end=`translate(${tx}px,${ty}px) rotate(${r}deg)`;
+ b.style.transform=end;b.dataset.at=end;
+ move(b,[{transform:`translate(${x-w/2}px,${y-w/2}px) rotate(${r-400}deg) scale(.3)`},{transform:`translate(${(x-w/2+tx)/2}px,${(y-w/2+ty)/2-90}px) rotate(${r-160}deg) scale(1.1)`,offset:.5},{transform:end}],{duration:380,easing:'ease-out'});
+ bits.push(b);if(bits.length>90)bits.shift().remove();
+ play('pop',.35);if(name==='it'){squish();if(!started)cheer(700)}
+ shout('×'+n,n>=100?'That is a bulk order!':n>=50?'Someone get a plunger!':n>=25?'Total wipeout!':n>=10?'What an arm!':n>=3?'Tap anywhere!':name==='it'?'Direct hit':`${name} felt that`,1700);
+ clearTimeout(rest);rest=setTimeout(drop,1500);
+};
+const drop=()=>{clearTimeout(rest);n=0;const old=bits;bits=[];old.forEach((b)=>{if(calm)return b.remove();b.animate([{transform:b.dataset.at},{transform:`translateY(${innerHeight*1.2}px) `+b.dataset.at}],{duration:650,delay:Math.random()*220,easing:'ease-in',fill:'forwards'}).onfinish=()=>b.remove()})};
+$('throw').addEventListener('click',(e)=>{if(e.detail&&n>=3)return;const r=$('throw').getBoundingClientRect();toss(r.left+r.width/2,r.top,'it')});
+let kind='i-roll';
+addEventListener('pointerdown',(e)=>{if(n<3||e.target.closest('a'))return;e.preventDefault();swallow=performance.now();toss(e.clientX,e.clientY,who,kind)},{capture:true});
+// The tap that threw something must not also press what is under it.
+let swallow=-1e4;addEventListener('click',(e)=>{if(e.detail&&performance.now()-swallow<600&&!e.target.closest('a')){e.stopPropagation();e.preventDefault()}},{capture:true});
+$('throw').addEventListener('pointerdown',()=>{if(n<3)kind='i-roll'});
+
+// ---- friends
+const CREW=[['Mei',{hat:'crown',eyes:'hearts'},'On the throne right now','i-roll'],['Dev',{hat:'pirate',top:'sailor'},'Went 2 hours ago','i-heart'],['Sam',{top:'tux',hat:'tophat'},'Usually goes around 8am','i-poke']];
+$('crew').innerHTML=CREW.map(([name,on,line,img],i)=>`<button data-i="${i}" aria-label="${['Throw a loo roll at','Send love to','Nudge'][i]} ${name}"><span class="mini"><img src="${art('body')}" alt="" style="inset:0;width:100%">${on.eyes?'':'<svg viewBox="0 0 900 874" style="position:absolute;inset:0"><g transform="translate(-189 -147) scale(1.42)" fill="#2D0F08"><ellipse cx="364" cy="330" rx="31" ry="39"/><ellipse cx="536" cy="330" rx="31" ry="39"/><path d="M412 372h76q-4 44-38 44t-38-44z"/></g></svg>'}${layers(on)}</span><span class="txt"><b>${name}</b>${line}</span><img class="go" src="${art(img)}" alt=""></button>`).join('');
+$('crew').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;const[name,,,img]=CREW[b.dataset.i],r=b.querySelector('.go').getBoundingClientRect();if(n<3||who!==name){kind=img;toss(r.left+22,r.top+22,name,img)}};
+
+// ---- houses
+const H=[['The Outhouse','Draughty, but it is yours.','#BDEBFF'],['Porta-Palace','It has a lock now. Luxury.','#A9E4FF'],['Cosy Cottage','The chimney is a loo roll.','#FFD9A8'],['Spa Villa','Warm seats. Whale sounds.','#7FD9E8'],['Royal Flush Castle','Every throne room needs a throne.','#FFB4A2'],['Orbital Bowl','Zero gravity. Good luck.','#3A2B7D']];
+let h=0;const house=()=>{$('house').src=art('h'+(h+1));$('hname').textContent=H[h][0];$('hline').textContent=H[h][1];$('home').style.backgroundColor=H[h][2];$('home').classList.toggle('dark',h===5);label($('up'),h===5?'Start again':'Upgrade')};
+$('up').onclick=()=>{h=(h+1)%6;house();play(h?'success':'plop',.4);move($('house'),[{transform:'scale(.86)'},{transform:'scale(1.04)',offset:.6},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})};
+
+face('happy');dress();trays();house();
+}
+</script>
+</body>
+</html>
