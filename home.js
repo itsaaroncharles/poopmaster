@@ -26,7 +26,9 @@ const FACE=`<svg viewBox="0 0 900 874" fill="none" stroke="#2D0F08" stroke-linec
 <g data-m="push"><ellipse cx="450" cy="375" rx="190" ry="48" fill="#FF4B2E" stroke="none" opacity=".28"/><path d="M335 305l53 27l-53 26M565 305l-53 27l53 26" stroke-width="15"/><path class="mouth" d="M412 398q10-13 20 0t20 0t20 0t20 0" stroke-width="12"/></g>
 <g data-m="wow"><g fill="#fff" stroke-width="11"><circle cx="360" cy="325" r="42"/><circle cx="540" cy="325" r="42"/></g><g class="look" fill="#2D0F08" stroke="none"><circle cx="360" cy="325" r="19"/><circle cx="540" cy="325" r="19"/></g><ellipse class="mouth" cx="450" cy="402" rx="21" ry="27" fill="#7A1420" stroke-width="9"/></g>
 <g data-m="sleep"><path d="M332 332q32 30 64 0M504 332q32 30 64 0" stroke-width="14"/><ellipse class="mouth" cx="450" cy="396" rx="14" ry="12" fill="#7A1420" stroke-width="8"/></g></svg>`;
-const poop=(el,on,mood='happy')=>{el.innerHTML=`<img src="${art('body')}" alt="">${FACE}<span class="wear">${on?layers(on):''}</span>`;el.dataset.mood=mood;el.classList.toggle('specs',!!on?.eyes)};
+// The curl pokes out of most hats, so a poop in a hat has none.
+const body=(on)=>on?.hat&&on.hat!=='daisy'?'body-hat':'body';
+const poop=(el,on,mood='happy')=>{el.innerHTML=`<img class="skin" src="${art(body(on))}" alt="">${FACE}<span class="wear">${on?layers(on):''}</span>`;el.dataset.mood=mood;el.classList.toggle('specs',!!on?.eyes)};
 const mood=(el,m,ms,then='happy')=>{clearTimeout(el.back);el.dataset.mood=m;if(ms)el.back=setTimeout(()=>el.dataset.mood=then,ms)};
 const hop=(el,k=1)=>move(el,[{translate:'0 0',scale:'1 1'},{translate:'0 0',scale:'1.07 .9',offset:.2},{translate:`0 ${-14*k}%`,scale:'.96 1.05',offset:.55},{translate:'0 0',scale:'1.05 .95',offset:.88},{translate:'0 0',scale:'1 1'}],{duration:480,easing:'ease-out'});
 const squish=(el)=>move(el,[{scale:'1 1'},{scale:'1.09 .88'},{scale:'.98 1.03'},{scale:'1 1'}],{duration:300,easing:'ease-out'});
@@ -61,7 +63,7 @@ const wear={hat:'propeller'},me=all('[data-me]'),hero=me[0],rideFace=()=>$('ride
 me.forEach((el)=>poop(el,wear));hero.classList.add('breathes');
 let place='hills',tab='Hats',started=0,tick;
 const cheer=(ms=1300)=>mood(hero,'joy',ms,started?'push':'happy');
-const dress=()=>me.forEach((el)=>{el.querySelector('.wear').innerHTML=layers(wear);el.classList.toggle('specs',!!wear.eyes)});
+const dress=()=>me.forEach((el)=>{el.querySelector('.wear').innerHTML=layers(wear);const k=el.querySelector('.skin'),src=art(body(wear));if(k.getAttribute('src')!==src)k.src=src;el.classList.toggle('specs',!!wear.eyes)});
 const LINES=['Oi!','Do you mind?','Occupied!','Rude.','That tickles','Warm hands','I felt that','Again?'];let line=0;
 const say=(t)=>{const s=$('says');s.textContent=t;s.style.top=Math.max(6,P.offsetTop-48)+'px';s.getAnimations().forEach((a)=>a.cancel());if(calm){s.style.opacity=1;setTimeout(()=>s.style.opacity=0,1400);return}s.animate([{opacity:0,transform:'translateY(14px) scale(.6)'},{opacity:1,transform:'none',offset:.12},{opacity:1,transform:'none',offset:.86},{opacity:0,transform:'translateY(-8px)'}],{duration:1500,easing:'ease-out'})};
 const marks=()=>{const s=SETS[tab];all('button',$('items')).forEach((x)=>x.setAttribute('aria-pressed',s.slot?wear[s.slot]===x.dataset.id:place===x.dataset.id))};
@@ -90,7 +92,7 @@ $('items').onclick=(e)=>{
 // Until someone plays, it keeps trying things on. Leave it alone and it dozes off.
 const LOOKS=[{hat:'crown',top:'robe'},{hat:'cowboy',eyes:'sunglasses'},{hat:'chef',top:'sailor'},{hat:'wizard',hand:'wand'},{hat:'tophat',top:'tux'},{eyes:'goggles',top:'hero'},{hat:'propeller'}];
 let touched=false,look=0,last=performance.now();
-LOOKS.forEach((l)=>Object.values(l).forEach((n)=>{new Image().src=art(n)}));
+new Image().src=art('body');LOOKS.forEach((l)=>Object.values(l).forEach((n)=>{new Image().src=art(n)}));
 const showing=()=>scrollY<innerHeight*.12&&!document.hidden;
 if(!calm)setInterval(()=>{if(touched||started||!showing())return;const l=LOOKS[look++%LOOKS.length];['hat','top','eyes','hand'].forEach((k)=>wear[k]=l[k]??null);dress();marks();squish(hero);cheer(700)},2600);
 const zzz=()=>{const z=document.createElement('span');z.className='zed';z.textContent='z';$('spot').append(z);z.animate([{transform:'none',opacity:0},{opacity:1,offset:.2},{transform:'translate(46px,-90px) scale(1.7) rotate(14deg)',opacity:0}],{duration:2000,easing:'ease-out'}).onfinish=()=>z.remove()};
