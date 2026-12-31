@@ -167,7 +167,7 @@ const climb=()=>{
 };
 
 // ---- ghost mode
-$('ghost').onclick=()=>{const on=$('ghost').getAttribute('aria-checked')!=='true';$('ghost').setAttribute('aria-checked',on);root.classList.toggle('ghost',on);play(on?'whoosh':'pop',.4);$('gt').textContent=on?'Poof. Nobody knows where you are.':'One switch hides your place and your trips. Try it.'};
+$('ghost').onclick=()=>{const on=$('ghost').getAttribute('aria-checked')!=='true';$('ghost').setAttribute('aria-checked',on);root.classList.toggle('ghost',on);play(on?'whoosh':'pop',.4);$('gt').textContent=on?'Poof. Nobody knows where you are.':'One switch hides your country and your trips. Try it.'};
 
 // ---- loo paper ticker
 const SHEETS=['Wash your hands','i-water','No straining','i-roll','Courtesy flush','i-toot','Put the seat down','i-heart','Take your time','i-stopwatch'];
