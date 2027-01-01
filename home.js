@@ -116,23 +116,24 @@ $('go').onclick=()=>{
 };
 
 // ---- throwing: every 28 cover the screen once, then a new layer starts
-let n=0,bits=[],rest,cells=[],who='it',kind='i-roll',swallow=-1e4;
+let n=0,bits=[],rest,cells=[],who='it',from=0;
 const toss=(x,y,name,img='i-roll')=>{
- if(who!==name&&n)drop();who=name;if(!cells.length)cells=[...Array(28).keys()].sort(()=>Math.random()-.5);
+ if(who!==name&&n)drop();who=name;if(!n)from=scrollY;if(!cells.length)cells=[...Array(28).keys()].sort(()=>Math.random()-.5);
  const c=cells.pop(),b=new Image();n++;b.src=art(img);b.alt='';b.className='bit';document.body.append(b);
  const w=b.offsetWidth||Math.min(innerWidth*.42,250),tx=((c%4)+.5+(Math.random()-.5)*.5)/4*innerWidth-w/2,ty=(Math.floor(c/4)+.5+(Math.random()-.5)*.5)/7*innerHeight-w/2,r=(Math.random()-.5)*80,end=`translate(${tx}px,${ty}px) rotate(${r}deg)`;
  b.style.transform=end;b.dataset.at=end;
  move(b,[{transform:`translate(${x-w/2}px,${y-w/2}px) rotate(${r-400}deg) scale(.3)`},{transform:`translate(${(x-w/2+tx)/2}px,${(y-w/2+ty)/2-90}px) rotate(${r-160}deg) scale(1.1)`,offset:.5},{transform:end}],{duration:380,easing:'ease-out'});
  bits.push(b);if(bits.length>90)bits.shift().remove();play('pop',.35);
  if(name==='it'){squish(hero);if(!started)mood(hero,'wow',700)}else mates[name]?.();
- shout('×'+n,n>=100?'That is a bulk order!':n>=50?'Someone get a plunger!':n>=25?'Total wipeout!':n>=10?'What an arm!':n>=3?'Tap anywhere!':name==='it'?'Direct hit':`${name} felt that`,1700);
+ shout('×'+n,n>=100?'That is a bulk order!':n>=50?'Someone get a plunger!':n>=25?'Total wipeout!':n>=10?'What an arm!':n>=3?'Keep going!':name==='it'?'Direct hit':`${name} felt that`,1700);
  clearTimeout(rest);rest=setTimeout(drop,1500);
 };
 const drop=()=>{clearTimeout(rest);if(n>=10)gain(Math.floor(n/5));n=0;const old=bits;bits=[];old.forEach((b)=>{if(calm)return b.remove();b.animate([{transform:b.dataset.at},{transform:`translateY(${innerHeight*1.2}px) `+b.dataset.at}],{duration:650,delay:Math.random()*220,easing:'ease-in',fill:'forwards'}).onfinish=()=>b.remove()})};
-$('throw').addEventListener('click',(e)=>{if(e.detail&&n>=3)return;kind='i-roll';const r=$('throw').getBoundingClientRect();toss(r.left+r.width/2,r.top,'it')});
-addEventListener('pointerdown',(e)=>{touched=true;wake();if(n<3||e.target.closest('a'))return;e.preventDefault();e.stopPropagation();swallow=performance.now();toss(e.clientX,e.clientY,who,kind)},{capture:true});
-// The tap that threw something must not also press what is under it.
-addEventListener('click',(e)=>{if(e.detail&&performance.now()-swallow<600&&!e.target.closest('a')){e.stopPropagation();e.preventDefault()}},{capture:true});
+$('throw').addEventListener('click',()=>{const r=$('throw').getBoundingClientRect();toss(r.left+r.width/2,r.top,'it')});
+// Only the button and the friends throw. Scrolling or pressing anything else clears the screen.
+addEventListener('pointerdown',()=>{touched=true;wake()},{capture:true});
+addEventListener('scroll',()=>{if(n&&Math.abs(scrollY-from)>24)drop()},{passive:true});
+addEventListener('click',(e)=>{if(n&&!e.target.closest('#throw,#crew button'))drop()},{capture:true});
 addEventListener('keydown',()=>{touched=true;wake()});
 
 // ---- friends
@@ -140,7 +141,7 @@ const CREW=[['Mei',{hat:'crown',eyes:'hearts'},'','i-roll','Throw a toilet roll 
 $('crew').innerHTML=CREW.map(([name,,st,img,verb,c,s],i)=>`<button data-i="${i}" style="--n:${i};--r:${[-9,4,10][i]}deg" aria-label="${verb} ${name}"><span class="den ${i?'':'sits'}" style="--c:${c};--s:url(${art('s-'+s)})">${i?'':`<img src="${art('gold')}" alt="">`}<span class="mate"><span class="poo breathes" style="animation-delay:${-i*1.1}s"></span></span></span><b>${name}</b><span class="st">${st}</span><img class="go" src="${art(img)}" alt=""></button>`).join('');
 all('.mate',$('crew')).forEach((m,i)=>{const p=m.firstChild;poop(p,CREW[i][1],i?'happy':'push');mates[CREW[i][0]]=()=>{mood(p,i===0?'wow':'joy',800,i?'happy':'push');if(i===0)move(m,[0,-9,8,-6,3,0].map((x)=>({transform:`translateX(${x}%) rotate(${x/2}deg)`})),{duration:360});else hop(m,1.4)}});
 const mei=$('crew').querySelector('.st'),since=Date.now()-134e3,clock=()=>{const s=Math.floor((Date.now()-since)/1000);mei.textContent=`Pooping ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};clock();setInterval(clock,1000);
-$('crew').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;const[name,,,img]=CREW[b.dataset.i],r=b.querySelector('.go').getBoundingClientRect();if(n<3||who!==name){kind=img;toss(r.left+22,r.top+22,name,img)}};
+$('crew').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;const[name,,,img]=CREW[b.dataset.i],r=b.querySelector('.go').getBoundingClientRect();toss(r.left+22,r.top+22,name,img)};
 
 // ---- houses: scrolling climbs from the outhouse up into orbit
 const H=[['The Outhouse','Draughty, but it is yours.',[189,235,255]],['Porta-Palace','It has a lock now. Luxury.',[150,222,255]],['Cosy Cottage','The chimney is a toilet roll.',[255,200,150]],['Spa Villa','Warm seats. Whale sounds.',[255,145,130]],['Royal Flush Castle','You are basically royalty.',[132,84,214]],['Orbital Bowl','Zero gravity. Good luck.',[38,24,92]]];

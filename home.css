@@ -121,7 +121,7 @@ i{font-style:normal}
 .alert b{display:block;font:600 18px/1.2 Fredoka,system-ui,sans-serif}.alert img{width:42px;border-radius:11px}
 .js .crewbox:not(.in) .alert{transform:translateY(-70px) scale(.8);opacity:0}
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.crew button{display:flex;flex-direction:column;align-items:center;padding:0 0 12px;background:#fff;color:#3B1B10;border:2.5px solid #3B1B10;border-radius:22px;cursor:pointer;font:600 14px/1.25 Nunito,system-ui,sans-serif;overflow:hidden;transition:transform .2s,opacity .35s;-webkit-tap-highlight-color:transparent}
+.crew button{touch-action:manipulation;display:flex;flex-direction:column;align-items:center;padding:0 0 12px;background:#fff;color:#3B1B10;border:2.5px solid #3B1B10;border-radius:22px;cursor:pointer;font:600 14px/1.25 Nunito,system-ui,sans-serif;overflow:hidden;transition:transform .2s,opacity .35s;-webkit-tap-highlight-color:transparent}
 .js .crewbox:not(.in) .crew button{transform:translateY(60px) rotate(var(--r));opacity:0}
 .crewbox.in .crew button{transition:transform .45s calc(var(--n)*80ms + .45s) cubic-bezier(.2,.9,.3,1),opacity .2s calc(var(--n)*80ms + .45s)}
 .crew .den{position:relative;width:100%;height:clamp(140px,38vw,186px);background:var(--c) var(--s) 50% 100%/cover;border-bottom:2.5px solid #3B1B10}
