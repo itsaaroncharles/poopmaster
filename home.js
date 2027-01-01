@@ -136,14 +136,14 @@ addEventListener('click',(e)=>{if(e.detail&&performance.now()-swallow<600&&!e.ta
 addEventListener('keydown',()=>{touched=true;wake()});
 
 // ---- friends
-const CREW=[['Mei',{hat:'crown',eyes:'hearts'},'','i-roll','Throw a loo roll at','#FFD34E','hills'],['Dev',{hat:'pirate',top:'sailor'},'2 hours ago','i-heart','Send love to','#007A68','jungle'],['Sam',{top:'tux',hat:'tophat'},'8am regular','i-poke','Nudge','#1656B8','town']],mates={};
+const CREW=[['Mei',{hat:'crown',eyes:'hearts'},'','i-roll','Throw a toilet roll at','#FFD34E','hills'],['Dev',{hat:'pirate',top:'sailor'},'2 hours ago','i-heart','Send love to','#007A68','jungle'],['Sam',{top:'tux',hat:'tophat'},'8am regular','i-poke','Nudge','#1656B8','town']],mates={};
 $('crew').innerHTML=CREW.map(([name,,st,img,verb,c,s],i)=>`<button data-i="${i}" style="--n:${i};--r:${[-9,4,10][i]}deg" aria-label="${verb} ${name}"><span class="den ${i?'':'sits'}" style="--c:${c};--s:url(${art('s-'+s)})">${i?'':`<img src="${art('gold')}" alt="">`}<span class="mate"><span class="poo breathes" style="animation-delay:${-i*1.1}s"></span></span></span><b>${name}</b><span class="st">${st}</span><img class="go" src="${art(img)}" alt=""></button>`).join('');
 all('.mate',$('crew')).forEach((m,i)=>{const p=m.firstChild;poop(p,CREW[i][1],i?'happy':'push');mates[CREW[i][0]]=()=>{mood(p,i===0?'wow':'joy',800,i?'happy':'push');if(i===0)move(m,[0,-9,8,-6,3,0].map((x)=>({transform:`translateX(${x}%) rotate(${x/2}deg)`})),{duration:360});else hop(m,1.4)}});
 const mei=$('crew').querySelector('.st'),since=Date.now()-134e3,clock=()=>{const s=Math.floor((Date.now()-since)/1000);mei.textContent=`Pooping ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};clock();setInterval(clock,1000);
 $('crew').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;const[name,,,img]=CREW[b.dataset.i],r=b.querySelector('.go').getBoundingClientRect();if(n<3||who!==name){kind=img;toss(r.left+22,r.top+22,name,img)}};
 
 // ---- houses: scrolling climbs from the outhouse up into orbit
-const H=[['The Outhouse','Draughty, but it is yours.',[189,235,255]],['Porta-Palace','It has a lock now. Luxury.',[150,222,255]],['Cosy Cottage','The chimney is a loo roll.',[255,200,150]],['Spa Villa','Warm seats. Whale sounds.',[255,145,130]],['Royal Flush Castle','You are basically royalty.',[132,84,214]],['Orbital Bowl','Zero gravity. Good luck.',[38,24,92]]];
+const H=[['The Outhouse','Draughty, but it is yours.',[189,235,255]],['Porta-Palace','It has a lock now. Luxury.',[150,222,255]],['Cosy Cottage','The chimney is a toilet roll.',[255,200,150]],['Spa Villa','Warm seats. Whale sounds.',[255,145,130]],['Royal Flush Castle','You are basically royalty.',[132,84,214]],['Orbital Bowl','Zero gravity. Good luck.',[38,24,92]]];
 let step=-1;$('pips').innerHTML='<i></i>'.repeat(6);
 $('stars').innerHTML=Array.from({length:46},(_,i)=>`<i style="left:${(i*37.7)%100}%;top:${(i*61.3)%78}%;--w:${2+i%4*2}px;--t:${1.6+i%5*.7}s"></i>`).join('');
 const lodger=$('lodger').firstChild;lodger.dataset.mood='joy';
