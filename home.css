@@ -39,6 +39,7 @@ i{font-style:normal}
 .edge{display:none}
 .stage.dark .say p{color:#fff}
 .say{text-align:center;z-index:2}
+#title+p{margin-top:1.25em}
 #title{font-size:clamp(50px,14.6vw,62px);line-height:.98;color:#fff;-webkit-text-stroke:.17em #3B1B10;paint-order:stroke fill;filter:drop-shadow(0 .055em 0 #3B1B10);letter-spacing:.01em}
 #title span{display:inline-block}
 #title .ch{transform-origin:50% 100%;animation:drop .62s cubic-bezier(.3,.9,.4,1) backwards;animation-delay:calc(var(--i)*38ms + 120ms);cursor:default;-webkit-user-select:none;user-select:none}

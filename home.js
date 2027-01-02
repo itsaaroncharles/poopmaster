@@ -53,7 +53,7 @@ let hide;const shout=(big,small,ms)=>{const s=$('score');s.style.display='flex';
 // ---- headings
 let li=0;const letters=(t)=>[...t].map((c)=>`<span class="ch" aria-hidden="true" style="--i:${li++}">${c}</span>`).join('');
 const eye=()=>`<span class="ch" aria-hidden="true" style="--i:${li++}"><span class="eye" data-eye><b></b></span></span>`;
-$('title').innerHTML=`<span>${letters('P')+eye()+eye()+letters('p')}</span> <span>${letters('with')}</span> <span>${letters('friends.')}</span>`;
+$('title').innerHTML=`<span>${letters('Everyone')}</span> <span>${letters('p')+eye()+eye()+letters('ps.')}</span>`;
 $('title').addEventListener('pointerover',(e)=>{const c=e.target.closest('.ch');if(c&&!c.getAnimations().some((a)=>!a.animationName&&a.playState==='running'))move(c,[{translate:'0 0',scale:'1 1'},{translate:'0 0',scale:'1.12 .82',offset:.2},{translate:'0 -26%',scale:'.94 1.08',offset:.55},{translate:'0 0',scale:'1 1'}],{duration:420,easing:'ease-out'})});
 all('h2').forEach((h)=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}"><span>${w}</span></span>`).join(' ')});
 all('[data-store]').forEach((a)=>{a.firstChild.textContent=STORE?'Download on the App Store':'Coming soon to iPhone';if(STORE)a.href=STORE;else{a.classList.add('soon');a.onclick=()=>{play('plop',.4);move(a,[0,-7,6,-4,2,0].map((x)=>({transform:`translateX(${x}px)`})),{duration:340})}}});
